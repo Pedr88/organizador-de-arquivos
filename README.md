@@ -1,49 +1,82 @@
-### 📂 File Organizer in Python
+# 📂 Organizador de Arquivos em Python
 
-Script to automatically organize files by type (images, documents, etc.) into subfolders.
+Script desenvolvido em **Python** para organizar automaticamente arquivos em pastas de acordo com o tipo (imagens, documentos, planilhas, arquivos compactados, etc.).
 
-#### 🚀 How to Use
+Projeto criado com foco em **automação**, organização de arquivos e uso de argumentos de linha de comando.
 
-##### Installation
+---
 
-```sh
+## 🚀 Como Usar
+
+### 📥 Instalação
+
+```bash
 git clone https://github.com/Pedr88/organizador_arquivos
 cd organizador_arquivos
 ```
 
-##### Execution
+---
 
-To organize the Downloads folder (default):
+### ▶️ Execução
 
-```sh
+Organizar a pasta **Downloads** (padrão):
+
+```bash
 python main.py
 ```
 
-To organize another folder:
+Organizar outra pasta:
 
-```sh
+```bash
 python main.py --folder "C:\Users\user\Desktop"
 ```
 
-To run in simulation mode (without modifying files):
+Executar em modo de simulação (sem mover arquivos):
 
-```sh
+```bash
 python main.py --dry-run
 ```
 
-#### ⚙️ Options
+---
 
-- `--folder` *`path`*  
-  Folder to organize (default: `~/Downloads`)
+## ⚙️ Opções Disponíveis
+
+- `--folder` *`caminho`*  
+  Pasta a ser organizada (padrão: `~/Downloads`)
 - `--dry-run`  
-  Simulate without moving files
-- `--log-level` *`level`*  
-  Log detail level: `DEBUG`|`INFO`|`WARNING`|`ERROR`
+  Simula a execução sem mover os arquivos
+- `--log-level` *`nível`*  
+  Nível de detalhamento dos logs: `DEBUG` | `INFO` | `WARNING` | `ERROR`
 
-#### 📦 Created Folders
+---
 
-- **Images**: .jpg, .png, .gif  
-- **Documents**: .pdf, .docx, .txt  
-- **Spreadsheets**: .xlsx, .csv  
-- **Compressed**: .zip, .rar  
-- *(Complete list in the code)*
+## 📦 Pastas Criadas
+
+- **Imagens**: `.jpg`, `.png`, `.gif`
+- **Documentos**: `.pdf`, `.docx`, `.txt`
+- **Planilhas**: `.xlsx`, `.csv`
+- **Compactados**: `.zip`, `.rar`
+- *(Lista completa de extensões disponível no código)*
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Python**
+- Bibliotecas padrão do Python (`os`, `shutil`, `argparse`, `logging`)
+
+---
+
+## 📚 O que foi praticado neste projeto
+
+- Automação de tarefas com Python
+- Manipulação de arquivos e diretórios
+- Uso de argumentos de linha de comando
+- Organização e categorização de arquivos
+- Logging e execução em modo seguro (`dry-run`)
+
+---
+
+## 📌 Observações
+
+Projeto desenvolvido com fins educacionais e práticos, com foco em aprendizado e automação de tarefas do dia a dia.
