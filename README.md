@@ -1,82 +1,64 @@
-# 📂 Organizador de Arquivos em Python
+# Organizador de Arquivos em Python
 
-Script desenvolvido em **Python** para organizar automaticamente arquivos em pastas de acordo com o tipo (imagens, documentos, planilhas, arquivos compactados, etc.).
+Ferramenta de linha de comando que organiza os arquivos de uma pasta em subpastas por tipo, como imagens, documentos, planilhas, vídeos e arquivos compactados. O objetivo do projeto é praticar automação de tarefas, manipulação de arquivos, logging e testes com Python.
 
-Projeto criado com foco em **automação**, organização de arquivos e uso de argumentos de linha de comando.
+## Funcionalidades
 
----
+- Classificação por extensão, incluindo `.tar.gz`, sem distinguir maiúsculas e minúsculas.
+- Simulação com `--dry-run` antes de mover arquivos.
+- Preservação de arquivos quando já existe um destino com o mesmo nome; o conflito é registrado no log.
+- Arquivos ocultos, links simbólicos e subpastas são ignorados.
+- Logs de execução e resumo das operações.
+- Cinco testes unitários com pastas temporárias.
 
-## 🚀 Como Usar
+## Requisitos
 
-### 📥 Instalação
+Python 3 e Git. Não há dependências externas.
 
-```bash
-git clone https://github.com/Pedr88/organizador_arquivos
-cd organizador_arquivos
-```
-
----
-
-### ▶️ Execução
-
-Organizar a pasta **Downloads** (padrão):
+## Instalação
 
 ```bash
-python main.py
+git clone https://github.com/Pedr88/organizador-de-arquivos.git
+cd organizador-de-arquivos
 ```
 
-Organizar outra pasta:
+## Como usar
 
-```bash
-python main.py --folder "C:\Users\user\Desktop"
-```
-
-Executar em modo de simulação (sem mover arquivos):
+Por padrão, o programa organiza a pasta Downloads do usuário. **Comece sempre pela simulação, revise os destinos e mantenha um backup de arquivos importantes.**
 
 ```bash
 python main.py --dry-run
 ```
 
----
+Para especificar uma pasta:
 
-## ⚙️ Opções Disponíveis
+```bash
+python main.py --folder "C:\Users\user\Desktop" --dry-run
+python main.py --folder ~/Downloads --dry-run
+```
 
-- `--folder` *`caminho`*  
-  Pasta a ser organizada (padrão: `~/Downloads`)
-- `--dry-run`  
-  Simula a execução sem mover os arquivos
-- `--log-level` *`nível`*  
-  Nível de detalhamento dos logs: `DEBUG` | `INFO` | `WARNING` | `ERROR`
+Após conferir o resultado, remova `--dry-run` para efetuar os movimentos:
 
----
+```bash
+python main.py --folder ~/Downloads
+```
 
-## 📦 Pastas Criadas
+| Opção | Descrição |
+| --- | --- |
+| `--folder` | Pasta de origem (padrão: Downloads) |
+| `--dry-run` | Simula os movimentos sem alterar os arquivos da pasta de origem |
+| `--log-level` | Nível de log: DEBUG, INFO, WARNING ou ERROR |
 
-- **Imagens**: `.jpg`, `.png`, `.gif`
-- **Documentos**: `.pdf`, `.docx`, `.txt`
-- **Planilhas**: `.xlsx`, `.csv`
-- **Compactados**: `.zip`, `.rar`
-- *(Lista completa de extensões disponível no código)*
+Os arquivos sem extensão reconhecida vão para `others`. Se já houver um arquivo com o mesmo nome no destino, ambos permanecem onde estão. A execução cria ou atualiza `file_organizer.log` no diretório do script, inclusive em modo de simulação. Não compartilhe logs que contenham caminhos ou nomes de arquivos pessoais.
 
----
+## Testes
 
-## 🛠️ Tecnologias Utilizadas
+```bash
+python -m unittest -v
+```
 
-- **Python**
-- Bibliotecas padrão do Python (`os`, `shutil`, `argparse`, `logging`)
+Os testes verificam classificação de extensões, colisões de nomes, simulação, pasta de destino inválida e arquivos ocultos/subpastas.
 
----
+## Autor
 
-## 📚 O que foi praticado neste projeto
-
-- Automação de tarefas com Python
-- Manipulação de arquivos e diretórios
-- Uso de argumentos de linha de comando
-- Organização e categorização de arquivos
-- Logging e execução em modo seguro (`dry-run`)
-
----
-
-## 📌 Observações
-
-Projeto desenvolvido com fins educacionais e práticos, com foco em aprendizado e automação de tarefas do dia a dia.
+Pedro Teixeira — [GitHub](https://github.com/Pedr88) · [LinkedIn](https://www.linkedin.com/in/pedro-teixeira-0833003a7/)
